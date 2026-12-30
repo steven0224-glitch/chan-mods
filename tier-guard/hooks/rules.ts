@@ -25,12 +25,15 @@ export function spawnWarning(subagentType: string, model: string): string {
 export const isLowEffortTaskWorker = (subagentType: string | undefined, effort: unknown) =>
   subagentType === 'task-worker' && effort === 'low'
 
+// effortless (2026-11-02) switches effort per prompt only on these; an effort change keeps their cache (its measurement)
+export const effortCacheSafe = (model: string) => /(opus|sonnet)-5-5/.test(model)
+
 type Step = { model: string; effort?: unknown }
 // What changed between two main-loop requests, or '' when nothing did
 export function switchNote(prev: Step | null, next: Step): string {
   if (!prev) return ''
   const parts: string[] = []
   if (prev.model !== next.model) parts.push(`모델 ${prev.model}→${next.model}`)
-  if (prev.effort !== next.effort) parts.push(`effort ${String(prev.effort ?? '-')}→${String(next.effort ?? '-')}`)
+  if (prev.effort !== next.effort && (prev.model !== next.model || !effortCacheSafe(next.model))) parts.push(`effort ${String(prev.effort ?? '-')}→${String(next.effort ?? '-')}`)
   return parts.join(', ')
 }

@@ -27,3 +27,9 @@ test('switch note names what changed', () => {
   expect(switchNote({ model: 'a', effort: 'high' }, { model: 'a', effort: 'high' })).toBe('')
   expect(switchNote({ model: 'a', effort: 'high' }, { model: 'b', effort: 'low' })).toBe('모델 a→b, effort high→low')
 })
+
+test('effort-only switch on a cache-safe model (effortless) stays quiet; Fable still warns', () => {
+  expect(switchNote({ model: 'claude-opus-5-5', effort: 'high' }, { model: 'claude-opus-5-5', effort: 'low' })).toBe('')
+  expect(switchNote({ model: 'claude-sonnet-5-5', effort: 'low' }, { model: 'claude-sonnet-5-5', effort: 'high' })).toBe('')
+  expect(switchNote({ model: 'claude-fable-5-1', effort: 'high' }, { model: 'claude-fable-5-1', effort: 'low' })).toBe('effort high→low')
+})

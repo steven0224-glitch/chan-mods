@@ -1,6 +1,6 @@
 {
   "name": "tier-guard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Watches subagent model routing and mid-session model/effort switches against the CLAUDE.md §2 tier rules; warns by default, enforces when asked",
   "author": { "name": "chaneuijung" },
   "userConfig": {
