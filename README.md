@@ -1,6 +1,6 @@
 # chan-mods
 
-Claude Code [mods](https://code.claude.com/docs/en/plugins/mods/overview) I use every day — three plugins, each a hooks module with tests. Korean UI strings; the code and READMEs are in English/Korean mix because I am the only user so far.
+Claude Code [mods](https://code.claude.com/docs/en/plugins/mods/overview) I use every day. There are three plugins, and each one is a hooks module with tests. The UI strings are Korean. The code and READMEs mix English and Korean because I am the only user so far.
 
 | mod | what it adds | version |
 |---|---|---|
@@ -8,7 +8,7 @@ Claude Code [mods](https://code.claude.com/docs/en/plugins/mods/overview) I use 
 | [tier-guard](./tier-guard) | Warns when a subagent runs on the wrong model tier or the main loop switches model/effort mid-session; `/tier` | 0.1.1 |
 | [lessons-recall](./lessons-recall) | Attaches lesson notes that share rare words with each prompt as context; `/lessons` | 0.2.0 |
 
-Needs Claude Code **2.1.299 or newer** (tested on 2.1.303, desktop app 2.1.299).
+Needs Claude Code 2.1.299 or newer (tested on 2.1.303, desktop app 2.1.299).
 
 ## Install
 
@@ -35,4 +35,4 @@ Tests use `claude-code/testing` and run with no session, login or network.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).
